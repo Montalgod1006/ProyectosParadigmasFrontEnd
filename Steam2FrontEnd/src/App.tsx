@@ -1,10 +1,13 @@
 import { BrowserRouter } from 'react-router'
 import { AppRouter } from './router/AppRouter'
+import { CartProvider } from './presentation/stores'
 
 function App() {
   return (
     <BrowserRouter>
-      <AppRouter />
+      <CartProvider>
+        <AppRouter />
+      </CartProvider>
     </BrowserRouter>
   )
 }

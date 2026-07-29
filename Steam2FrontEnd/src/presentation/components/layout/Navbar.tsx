@@ -1,12 +1,13 @@
 import { Menu, ShoppingCart, User, X } from "lucide-react";
 import { useState } from "react"
 import { NavLink } from "./NavLink";
-import { useLocation } from "react-router";
+import { Link, useLocation } from "react-router";
 import { MobileNavLink } from "./MobileNavLink";
+import { useCart } from "../../stores";
 
 export const Navbar = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const [cartCount] = useState(0);
+    const { items } = useCart();
 
     const location = useLocation();
 
@@ -28,7 +29,7 @@ export const Navbar = () => {
                 <div className="flex items-stretch justify-between h-16">
                     {/* Inicio logo y Titulo */}
                     <div className="flex-1 flex items-center">
-                        <span className="font-bold text-xl">STEAM 2</span> {/* Nombre provisional */}
+                        <Link to={"/"} className="font-bold text-xl">STEAM 2</Link>
                     </div>
                     {/* Fin logo y Titulo */}
 
@@ -49,16 +50,17 @@ export const Navbar = () => {
 
                     {/* Inicio carrito, cuenta y boton menu movil */}
                     <div className="flex-1 flex items-center justify-end gap-3">
-                        <button className="relative flex items-center justify-center w-9 h-9 rounded-full hover:bg-gray-700 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-sky-400">
+                        <Link
+                            to="/carrito"
+                            className="flex items-center gap-1 rounded-full hover:bg-gray-700 px-3 py-2"
+                        >
                             <ShoppingCart size={18} />
-                            {cartCount > 0 && (
-                                <span className="absolute -top-1 -right-1 bg-sky-500 text-white text-[10px] leading-none rounded-full w-4 h-4 flex items-center justify-center">
-                                    {cartCount}
-                                </span>
-                            )}
-                        </button>
+                            <span className="text-xs bg-sky-500 text-white rounded-full px-1.5">
+                                {items.length}
+                            </span>
+                        </Link>
 
-                        <button className="flex items-center justify-center w-9 h-9 rounded-full bg-gray-700 hover:bg-gray-600 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-sky-400">
+                        <button className="flex items-center justify-center w-9 h-9 rounded-full bg-gray-700 hover:bg-gray-600">
                             <User size={18} />
                         </button>
 
@@ -77,15 +79,16 @@ export const Navbar = () => {
             {/* Inicio Menu Movil */}
             {isMenuOpen && (
                 <div className="md:hidden">
-                    <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                    <div className="md:flex items-stretch">
                         <MobileNavLink
-                         text="TIENDA"
-                         to="/"
-                         active
+                            active={isActice("/")}
+                            text="TIENDA"
+                            to="/"
                         />
                         <MobileNavLink
-                         text="BIBLIOTECA"
-                         to="/biblioteca"
+                            active={isActice("/biblioteca")}
+                            text="BIBLIOTECA"
+                            to="/biblioteca"
                         />
                     </div>
                 </div>
