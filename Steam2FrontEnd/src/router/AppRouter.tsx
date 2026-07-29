@@ -1,6 +1,6 @@
 import { Route, Routes } from "react-router"
 import { Navbar } from "../presentation/components"
-import { HomePage } from "../presentation/pages"
+import { BibliotecaPage, CarritoPage, HomePage } from "../presentation/pages"
 
 export const AppRouter = () => {
     return (
@@ -9,6 +9,8 @@ export const AppRouter = () => {
             
             <Routes>
                 <Route path="/" element={<HomePage />} />
+                <Route path="/biblioteca" element={<BibliotecaPage />} />
+                <Route path="/carrito" element={<CarritoPage />} />
             </Routes>
         </div>
     )
