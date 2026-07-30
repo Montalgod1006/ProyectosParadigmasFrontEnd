@@ -3,28 +3,28 @@ import { ArrowUp, Filter, Search } from "lucide-react";
 
 // Juegos de ejemplo para la biblioteca, mientras no exista la conexión con el backend
 const LIBRARY_GAMES = [
-    { id: 0, title: "Aurora Frontier", installed: true },
-    { id: 1, title: "Blade Requiem", installed: false },
-    { id: 2, title: "Crimson Outpost", installed: true },
-    { id: 3, title: "Dune Wanderer", installed: false },
-    { id: 4, title: "Echo Protocol", installed: true },
-    { id: 5, title: "Frostbound", installed: false },
-    { id: 6, title: "Galewatch", installed: false },
-    { id: 7, title: "Hollow Peaks", installed: true },
-    { id: 8, title: "Ironclad Legacy", installed: false },
-    { id: 9, title: "Jade Serpent", installed: false },
-    { id: 10, title: "Kingdom of Ash", installed: true },
-    { id: 11, title: "Lunar Siege", installed: false },
-    { id: 12, title: "Midnight Convoy", installed: true },
-    { id: 13, title: "Nova Drift", installed: false },
-    { id: 14, title: "Obsidian Vale", installed: false },
-    { id: 15, title: "Phantom Circuit", installed: true },
-    { id: 16, title: "Quiet Harbor", installed: false },
-    { id: 17, title: "Ruin Seekers", installed: false },
-    { id: 18, title: "Silent Foundry", installed: true },
-    { id: 19, title: "Twilight March", installed: false },
-    { id: 20, title: "Umbra Reach", installed: false },
-    { id: 21, title: "Voidrunner", installed: true },
+    { id: 0, title: "Aurora Frontier"},
+    { id: 1, title: "Blade Requiem" },
+    { id: 2, title: "Crimson Outpost"},
+    { id: 3, title: "Dune Wanderer" },
+    { id: 4, title: "Echo Protocol" },
+    { id: 5, title: "Frostbound" },
+    { id: 6, title: "Galewatch"},
+    { id: 7, title: "Hollow Peaks" },
+    { id: 8, title: "Ironclad Legacy"},
+    { id: 9, title: "Jade Serpent"},
+    { id: 10, title: "Kingdom of Ash",},
+    { id: 11, title: "Lunar Siege"},
+    { id: 12, title: "Midnight Convoy"},
+    { id: 13, title: "Nova Drift"},
+    { id: 14, title: "Obsidian Vale"},
+    { id: 15, title: "Phantom Circuit"},
+    { id: 16, title: "Quiet Harbor"},
+    { id: 17, title: "Ruin Seekers"},
+    { id: 18, title: "Silent Foundry"},
+    { id: 19, title: "Twilight March"},
+    { id: 20, title: "Umbra Reach"},
+    { id: 21, title: "Voidrunner"},
 ].map((game) => ({
     ...game,
     cover: `https://picsum.photos/seed/steam2-lib-${game.id}/300/400`,
@@ -67,8 +67,7 @@ export const BibliotecaPage = () => {
                     {filteredGames.map((game) => (
                         <button
                             key={game.id}
-                            className={`w-full flex items-center gap-2 px-3 py-1.5 text-sm text-left hover:bg-gray-700 ${
-                                game.installed ? "text-white font-semibold" : "text-gray-400"
+                            className={`w-full flex items-center gap-2 px-3 py-1.5 text-sm text-left hover:bg-gray-700 
                             }`}
                         >
                             <img
