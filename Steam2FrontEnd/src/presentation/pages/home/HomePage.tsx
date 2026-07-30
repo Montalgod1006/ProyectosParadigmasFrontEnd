@@ -69,7 +69,7 @@ export const HomePage = () => {
             {/* Inicio Destacados y recomendados (carrusel de 10) */}
             <div className="max-w-7xl mx-auto px-4 py-6">
                 <h2 className="text-white text-lg font-semibold mb-3">
-                    Destacados y recomendados
+                    Juegos Disponibles:
                 </h2>
 
                 <div className="bg-gray-800 rounded overflow-hidden flex flex-col md:flex-row">
@@ -86,12 +86,7 @@ export const HomePage = () => {
                             <h3 className="text-white text-xl font-bold mb-1">
                                 {currentGame.title}
                             </h3>
-                            <p className="text-sky-400 text-sm mb-3">
-                                {currentGame.reviewsLabel}{" "}
-                                <span className="text-gray-500">
-                                    ({currentGame.reviewsCount} reseñas)
-                                </span>
-                            </p>
+
 
                             <div className="grid grid-cols-2 gap-2 mb-4">
                                 {currentGame.thumbnails.map((thumb, i) => (
@@ -104,34 +99,12 @@ export const HomePage = () => {
                                 ))}
                             </div>
 
-                            <p className="text-green-400 text-sm mb-2">
-                                Recomendado{" "}
-                                <span className="text-gray-400">
-                                    porque jugaste títulos con estas etiquetas
-                                </span>
-                            </p>
-
-                            <div className="flex flex-wrap gap-1 mb-4">
-                                {currentGame.tags.map((tag) => (
-                                    <span
-                                        key={tag}
-                                        className="text-xs bg-gray-700 text-gray-300 px-2 py-1 rounded"
-                                    >
-                                        {tag}
-                                    </span>
-                                ))}
-                            </div>
+                          
                         </div>
 
                         <div className="flex flex-col gap-3">
                             <div className="flex items-center justify-end gap-2">
-                                <span className="bg-green-600 text-white text-sm font-bold px-2 py-1 rounded">
-                                    -{currentGame.discount}%
-                                </span>
                                 <div className="text-right">
-                                    <p className="text-gray-500 line-through text-xs">
-                                        ${currentGame.price.toFixed(2)} USD
-                                    </p>
                                     <p className="text-white font-bold">
                                         ${currentGame.discountPrice.toFixed(2)} USD
                                     </p>
