@@ -1,7 +1,7 @@
 import { createContext } from "react";
 
 export interface CartGame {
-    id: number;
+    id: string;
     title: string;
     image: string;
     price: number;
@@ -10,7 +10,7 @@ export interface CartGame {
 export interface CartContextValue {
     items: CartGame[];
     addToCart: (game: CartGame) => void;
-    removeFromCart: (id: number) => void;
+    removeFromCart: (id: string) => void;
     clearCart: () => void;
 }
 

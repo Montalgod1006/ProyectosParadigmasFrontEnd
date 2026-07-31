@@ -1,51 +1,45 @@
 import { useState } from "react";
 import { ChevronLeft, ChevronRight, Search, ShoppingCart } from "lucide-react";
 import { useCart } from "../../stores";
+import { useGames } from "../../hooks";
 
-// 10 juegos de ejemplo para el carrusel de destacados, mientras no exista la conexión con el backend
-const FEATURED_GAMES = Array.from({ length: 10 }, (_, i) => ({
-    id: i,
-    title: `Juego Destacado ${i + 1}`,
-    reviewsLabel: "Muy positivas",
-    reviewsCount: 1000 + i * 137,
-    tags: ["Estrategia", "Histórico", "Táctico"],
-    price: 12.99,
-    discountPrice: 9.74,
-    discount: 25,
-    image: `https://picsum.photos/seed/steam2-featured-${i}/800/450`,
-    thumbnails: [
-        `https://picsum.photos/seed/steam2-thumb-${i}-1/200/120`,
-        `https://picsum.photos/seed/steam2-thumb-${i}-2/200/120`,
-        `https://picsum.photos/seed/steam2-thumb-${i}-3/200/120`,
-        `https://picsum.photos/seed/steam2-thumb-${i}-4/200/120`,
-    ],
-}));
+    export const HomePage = () => {
+        
+        
+        const {data, isLoading, error} = useGames();
+        const games = data?.data?.items ?? [];
+        const [currentIndex, setCurrentIndex] = useState(0);
+        const { items, addToCart } = useCart();
+    
+    if (isLoading) return <p>Cargando Juegos</p>;
+    if (error) return <p>Error al cargar los juegos</p>;
+    if (games.length === 0) return <p>No hay juegos disponibles</p>;
 
-export const HomePage = () => {
-    const [currentIndex, setCurrentIndex] = useState(0);
-    const { items, addToCart } = useCart();
 
-    const currentGame = FEATURED_GAMES[currentIndex];
+    const currentGame = games[currentIndex];
+    const thumbnails = Array.from({ length: 4 }, () => currentGame.imageUrl);
     const isInCart = items.some((item) => item.id === currentGame.id);
 
     const goPrev = () => {
-        setCurrentIndex((prev) => (prev === 0 ? FEATURED_GAMES.length - 1 : prev - 1));
+        setCurrentIndex((prev) => (prev === 0 ? games.length - 1 : prev - 1));
     };
 
     const goNext = () => {
-        setCurrentIndex((prev) => (prev === FEATURED_GAMES.length - 1 ? 0 : prev + 1));
+        setCurrentIndex((prev) => (prev === games.length - 1 ? 0 : prev + 1));
     };
 
     const handleAddToCart = () => {
         addToCart({
             id: currentGame.id,
-            title: currentGame.title,
-            image: currentGame.image,
-            price: currentGame.discountPrice,
+            title: currentGame.name,
+            image: currentGame.imageUrl,
+            price: currentGame.price,
         });
     };
 
+
     return (
+            
         <div className="bg-gray-900 min-h-screen text-gray-300">
             {/* Inicio barra de buscador */}
             <div className="bg-gray-800 border-b border-gray-700">
@@ -75,8 +69,8 @@ export const HomePage = () => {
                 <div className="bg-gray-800 rounded overflow-hidden flex flex-col md:flex-row">
                     <div className="md:w-2/3">
                         <img
-                            src={currentGame.image}
-                            alt={currentGame.title}
+                            src={currentGame.imageUrl}
+                            alt={currentGame.name}
                             className="w-full h-64 md:h-full object-cover"
                         />
                     </div>
@@ -84,12 +78,12 @@ export const HomePage = () => {
                     <div className="md:w-1/3 p-5 flex flex-col justify-between">
                         <div>
                             <h3 className="text-white text-xl font-bold mb-1">
-                                {currentGame.title}
+                                {currentGame.name}
                             </h3>
 
 
                             <div className="grid grid-cols-2 gap-2 mb-4">
-                                {currentGame.thumbnails.map((thumb, i) => (
+                                {thumbnails.map((thumb, i) => (
                                     <img
                                         key={i}
                                         src={thumb}
@@ -106,7 +100,7 @@ export const HomePage = () => {
                             <div className="flex items-center justify-end gap-2">
                                 <div className="text-right">
                                     <p className="text-white font-bold">
-                                        ${currentGame.discountPrice.toFixed(2)} USD
+                                        ${currentGame.price.toFixed(2)} USD
                                     </p>
                                 </div>
                             </div>
@@ -133,7 +127,7 @@ export const HomePage = () => {
                     </button>
 
                     <div className="flex gap-2">
-                        {FEATURED_GAMES.map((game, i) => (
+                        {games.map((game, i) => (
                             <button
                                 key={game.id}
                                 onClick={() => setCurrentIndex(i)}

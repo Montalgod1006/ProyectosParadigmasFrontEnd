@@ -10,7 +10,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
         );
     };
 
-    const removeFromCart = (id: number) => {
+    const removeFromCart = (id: string) => {
         setItems((prev) => prev.filter((item) => item.id !== id));
     };
 
