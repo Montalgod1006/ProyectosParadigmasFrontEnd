@@ -4,12 +4,17 @@ import { useCart } from "../../stores";
 import { useGames } from "../../hooks";
 
     export const HomePage = () => {
+        
+        
+        const {data, isLoading, error} = useGames();
+        const games = data?.data?.items ?? [];
+        const [currentIndex, setCurrentIndex] = useState(0);
+        const { items, addToCart } = useCart();
+    
+    if (isLoading) return <p>Cargando Juegos</p>;
+    if (error) return <p>Error al cargar los juegos</p>;
+    if (games.length === 0) return <p>No hay juegos disponibles</p>;
 
-    const {data, isLoading, error} = useGames();
-    const games = data?.data?.items ?? [];
-
-    const [currentIndex, setCurrentIndex] = useState(0);
-    const { items, addToCart } = useCart();
 
     const currentGame = games[currentIndex];
     const thumbnails = Array.from({ length: 4 }, () => currentGame.imageUrl);
@@ -32,9 +37,7 @@ import { useGames } from "../../hooks";
         });
     };
 
-    if (isLoading) return <p>Cargando Juegos</p>;
-    if (error) return <p>Error al cargar los juegos</p>;
-    if (games.length === 0) return <p>No hay juegos disponibles</p>;
+
     return (
             
         <div className="bg-gray-900 min-h-screen text-gray-300">
