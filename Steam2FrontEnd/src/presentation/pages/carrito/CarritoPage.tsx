@@ -1,8 +1,21 @@
 import { Link } from "react-router";
-import { useCart } from "../../stores";
+import {  useCart } from "../../stores";
+import { usePurchase } from "../../hooks";
 
 export const CarritoPage = () => {
     const { items, removeFromCart, clearCart } = useCart();
+   // const cart = useContext(CartContext);
+    const {mutate} =    usePurchase();
+    const ids = items.map((game) => game.id)
+
+    const RealizarCompra = () => {
+        mutate({
+            userId: "40ced46f-6c41-4827-9c56-a4ab8636e2c4",
+            gameIds:  ids
+        });
+        clearCart();
+        <strong>COMPRA COMPLETADA</strong>
+    }
 
     const total = items.reduce((sum, item) => sum + item.price, 0);
 
@@ -114,7 +127,7 @@ export const CarritoPage = () => {
                             Los impuestos de venta se calcularán durante el pago (si es aplicable).
                         </p>
 
-                        <button className="w-full bg-sky-600 hover:bg-sky-500 text-white py-2 rounded font-medium transition-colors">
+                        <button className="w-full bg-sky-600 hover:bg-sky-500 text-white py-2 rounded font-medium transition-colors" onClick={RealizarCompra} >
                             Continuar al pago
                         </button>
                     </div>

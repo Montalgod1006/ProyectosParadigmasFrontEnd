@@ -7,6 +7,10 @@ export interface CartGame {
     price: number;
 }
 
+export interface IdsGames {
+    idGames: string[]
+}
+
 export interface CartContextValue {
     items: CartGame[];
     addToCart: (game: CartGame) => void;
