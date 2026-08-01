@@ -92,6 +92,22 @@ import { useGames } from "../../hooks";
                                     />
                                 ))}
                             </div>
+                            <div className="flex flex-wrap gap-1 mb-4">
+                                    <span
+                                        key={currentGame.genre}
+                                        className="text-xs bg-gray-700 text-gray-300 px-2 py-1 rounded"
+                                    >
+                                        {currentGame.genre}
+                                    </span>
+                              
+                            </div>
+                            <div className="flex flex-wrap gap-1 mb-4">
+                                <strong>Descripción:</strong>
+                                    <span>
+                                         {currentGame.description}
+                                    </span>
+                              
+                            </div>
 
                           
                         </div>
