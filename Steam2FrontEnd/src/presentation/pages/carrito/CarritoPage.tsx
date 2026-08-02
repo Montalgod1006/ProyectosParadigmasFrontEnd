@@ -1,21 +1,18 @@
 import { Link } from "react-router";
-import {  useCart } from "../../stores";
-import { usePurchase } from "../../hooks";
+import {
+    PayPalOneTimePaymentButton,
+    type OnApproveDataOneTimePayments,
+} from "@paypal/react-paypal-js/sdk-v6";
+import { useCart } from "../../stores";
+import { useCaptureOrder, useCreateOrder } from "../../hooks";
 
-export const CarritoPage = () => {
+// usuario de prueba fijo
+const CURRENT_USER_ID = "40ced46f-6c41-4827-9c56-a4ab8636e2c4";
+
+const CarritoContenido = () => {
     const { items, removeFromCart, clearCart } = useCart();
-   // const cart = useContext(CartContext);
-    const {mutate} =    usePurchase();
-    const ids = items.map((game) => game.id)
-
-    const RealizarCompra = () => {
-        mutate({
-            userId: "40ced46f-6c41-4827-9c56-a4ab8636e2c4",
-            gameIds:  ids
-        });
-        clearCart();
-        <strong>COMPRA COMPLETADA</strong>
-    }
+    const { mutateAsync: createOrder } = useCreateOrder();
+    const { mutateAsync: captureOrder } = useCaptureOrder();
 
     const total = items.reduce((sum, item) => sum + item.price, 0);
 
@@ -39,6 +36,25 @@ export const CarritoPage = () => {
             </div>
         );
     }
+
+    const handleCreateOrder = async () => {
+        const response = await createOrder({
+            userId: CURRENT_USER_ID,
+            gameIds: items.map((item) => item.id),
+        });
+
+        return { orderId: response.data.payPalOrderId };
+    };
+
+    const handleApprove = async (data: OnApproveDataOneTimePayments) => {
+        await captureOrder({
+             orderId: data.orderId,
+            userId: CURRENT_USER_ID,
+            gameIds: items.map((item) => item.id)
+        });
+        clearCart();
+        alert("Pago completado")
+    };
 
     return (
         <div className="bg-gray-900 min-h-screen text-gray-300">
@@ -90,18 +106,12 @@ export const CarritoPage = () => {
 
                         {/* Inicio acciones inferiores */}
                         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-                            <div className="flex items-center gap-3">
-                                <Link
-                                    to="/"
-                                    className="bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded transition-colors"
-                                >
-                                    Seguir comprando
-                                </Link>
-
-                                <button className="bg-sky-600 hover:bg-sky-500 text-white px-4 py-2 rounded transition-colors">
-                                    Continuar al pago
-                                </button>
-                            </div>
+                            <Link
+                                to="/"
+                                className="bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded transition-colors"
+                            >
+                                Seguir comprando
+                            </Link>
 
                             <button
                                 onClick={clearCart}
@@ -127,13 +137,21 @@ export const CarritoPage = () => {
                             Los impuestos de venta se calcularán durante el pago (si es aplicable).
                         </p>
 
-                        <button className="w-full bg-sky-600 hover:bg-sky-500 text-white py-2 rounded font-medium transition-colors" onClick={RealizarCompra} >
-                            Continuar al pago
-                        </button>
+                        {/* Inicio boton de PayPal (SDK v6) */}
+                        <PayPalOneTimePaymentButton
+                            createOrder={handleCreateOrder}
+                            onApprove={handleApprove}
+                            presentationMode="auto"
+                        />
+                        {/* Fin boton de PayPal */}
                     </div>
                     {/* Fin resumen del pedido */}
                 </div>
             </div>
         </div>
     );
+};
+
+export const CarritoPage = () => {
+    return <CarritoContenido />;
 };
