@@ -60,7 +60,7 @@ import { useGames } from "../../hooks";
             </div>
             {/* Fin barra de buscador */}
 
-            {/* Inicio Destacados y recomendados (carrusel de 10) */}
+            {/* Inicio Destacados y recomendados */}
             <div className="max-w-7xl mx-auto px-4 py-6">
                 <h2 className="text-white text-lg font-semibold mb-3">
                     Juegos Disponibles:
