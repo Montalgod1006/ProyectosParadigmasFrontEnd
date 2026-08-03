@@ -1,8 +1,10 @@
+import type { GamesResponse } from "./games.response";
 
 export interface UserResponse {
     id:       string;
     userName: string;
     invoices: Invoice[];
+    games: GamesResponse[];
 }
 
 export interface Invoice {
