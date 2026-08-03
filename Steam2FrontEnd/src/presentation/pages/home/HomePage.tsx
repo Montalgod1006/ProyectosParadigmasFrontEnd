@@ -3,13 +3,11 @@ import { ChevronLeft, ChevronRight, Search, ShoppingCart } from "lucide-react";
 import { useCart } from "../../stores";
 import { useGames } from "../../hooks";
 
-    export const HomePage = () => {
-        
-        
-        const {data, isLoading, error} = useGames();
-        const games = data?.data?.items ?? [];
-        const [currentIndex, setCurrentIndex] = useState(0);
-        const { items, addToCart } = useCart();
+export const HomePage = () => {        
+    const {data, isLoading, error} = useGames();
+    const games = data?.data?.items ?? [];
+    const [currentIndex, setCurrentIndex] = useState(0);
+    const { items, addToCart } = useCart();
     
     if (isLoading) return <p>Cargando Juegos</p>;
     if (error) return <p>Error al cargar los juegos</p>;

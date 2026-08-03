@@ -19,7 +19,6 @@ export const Navbar = () => {
         if (path === "/") {
             return location.pathname === "/";
         }
-
         return location.pathname.startsWith(path);
     };
 
@@ -44,7 +43,12 @@ export const Navbar = () => {
                             active={isActice("/biblioteca")}
                             text="BIBLIOTECA"
                             to="/biblioteca"
-                        />
+                        /> 
+                        <NavLink
+                            active={isActice("/historial")}
+                            text="HISTORIAL COMPRAS"
+                            to="/historial"
+                        /> 
                     </div>
                     {/* Fin Navegacion centrada en escritorio */}
 
