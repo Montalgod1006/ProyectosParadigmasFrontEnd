@@ -7,7 +7,7 @@ import { useCart } from "../../stores";
 import { useCaptureOrder, useCreateOrder } from "../../hooks";
 
 // usuario de prueba fijo
-const CURRENT_USER_ID = "40ced46f-6c41-4827-9c56-a4ab8636e2c4";
+const CURRENT_USER_ID = "a897082c-fe38-44c5-8a55-97cd663040cb";
 
 const CarritoContenido = () => {
     const { items, removeFromCart, clearCart } = useCart();
@@ -48,12 +48,14 @@ const CarritoContenido = () => {
 
     const handleApprove = async (data: OnApproveDataOneTimePayments) => {
         await captureOrder({
-             orderId: data.orderId,
+            orderId: data.orderId,
             userId: CURRENT_USER_ID,
             gameIds: items.map((item) => item.id)
         });
+
         clearCart();
-        alert("Pago completado")
+        alert("Pago completado");
+        <div>PAGO COMPLETADO</div>
     };
 
     return (
