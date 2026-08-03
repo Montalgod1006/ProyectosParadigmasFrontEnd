@@ -28,7 +28,7 @@ export const createOrderAction = async (
 ): Promise<ApiResponse<CreatePayPalOrderResponse>> => {
     try {
         const { data } = await steamApi.post<ApiResponse<CreatePayPalOrderResponse>>(
-            "purchase/create-order",
+            "/api/purchase/create-order",
             newPurchase
         );
 
@@ -43,7 +43,7 @@ export const captureOrderAction = async (
 ): Promise<ApiResponse<InvoiceResponse>> => {
     try {
         const { data } = await steamApi.post<ApiResponse<InvoiceResponse>>(
-            "purchase/capture-order",
+            "/api/purchase/capture-order",
             capturePurchase
         );
 

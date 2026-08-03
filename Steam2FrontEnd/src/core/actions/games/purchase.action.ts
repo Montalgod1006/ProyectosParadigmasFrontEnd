@@ -4,7 +4,7 @@ import type { ApiErrorResponse, ApiResponse, PurchaseResponse } from "../../../i
 
 export const purchaseAction = async (newPurcharse: PurchaseResponse) : Promise<ApiResponse<PurchaseResponse>> => {
     try {
-        const { data } = await steamApi.post<ApiResponse<PurchaseResponse>>('purchase', newPurcharse);
+        const { data } = await steamApi.post<ApiResponse<PurchaseResponse>>('/api/purchase', newPurcharse);
 
         return data;
     } catch (error) {

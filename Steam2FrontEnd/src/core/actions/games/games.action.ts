@@ -4,7 +4,7 @@ import type { ApiErrorResponse, ApiResponse,  PagedGamesResponse } from "../../.
 
 export const gamesAction = async () : Promise<ApiResponse<PagedGamesResponse>> => {
     try {
-        const { data } = await steamApi.get<ApiResponse<PagedGamesResponse>>('game');
+        const { data } = await steamApi.get<ApiResponse<PagedGamesResponse>>('/api/game');
 
         return data;
     } catch (error) {
