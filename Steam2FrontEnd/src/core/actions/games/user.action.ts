@@ -4,7 +4,7 @@ import type { ApiErrorResponse, ApiResponse, UserResponse  } from "../../../infr
 
 export const userAction = async () : Promise<ApiResponse<UserResponse>> => {
     try {
-        const { data } = await steamApi.get<ApiResponse<UserResponse>>('user/40ced46f-6c41-4827-9c56-a4ab8636e2c4');
+        const { data } = await steamApi.get<ApiResponse<UserResponse>>('user/a897082c-fe38-44c5-8a55-97cd663040cb');
 
         return data;
     } catch (error) {
