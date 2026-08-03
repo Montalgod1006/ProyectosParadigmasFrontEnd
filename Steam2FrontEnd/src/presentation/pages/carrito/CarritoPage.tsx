@@ -48,12 +48,14 @@ const CarritoContenido = () => {
 
     const handleApprove = async (data: OnApproveDataOneTimePayments) => {
         await captureOrder({
-             orderId: data.orderId,
+            orderId: data.orderId,
             userId: CURRENT_USER_ID,
             gameIds: items.map((item) => item.id)
         });
+
         clearCart();
-        alert("Pago completado")
+        alert("Pago completado");
+        <div>PAGO COMPLETADO</div>
     };
 
     return (
