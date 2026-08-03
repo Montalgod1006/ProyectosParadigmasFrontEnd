@@ -1,45 +1,40 @@
 import { useState } from "react";
 import { ArrowUp, Filter, Search } from "lucide-react";
-
-// Juegos de ejemplo para la biblioteca, mientras no exista la conexión con el backend
-const LIBRARY_GAMES = [
-    { id: 0, title: "Aurora Frontier"},
-    { id: 1, title: "Blade Requiem" },
-    { id: 2, title: "Crimson Outpost"},
-    { id: 3, title: "Dune Wanderer" },
-    { id: 4, title: "Echo Protocol" },
-    { id: 5, title: "Frostbound" },
-    { id: 6, title: "Galewatch"},
-    { id: 7, title: "Hollow Peaks" },
-    { id: 8, title: "Ironclad Legacy"},
-    { id: 9, title: "Jade Serpent"},
-    { id: 10, title: "Kingdom of Ash",},
-    { id: 11, title: "Lunar Siege"},
-    { id: 12, title: "Midnight Convoy"},
-    { id: 13, title: "Nova Drift"},
-    { id: 14, title: "Obsidian Vale"},
-    { id: 15, title: "Phantom Circuit"},
-    { id: 16, title: "Quiet Harbor"},
-    { id: 17, title: "Ruin Seekers"},
-    { id: 18, title: "Silent Foundry"},
-    { id: 19, title: "Twilight March"},
-    { id: 20, title: "Umbra Reach"},
-    { id: 21, title: "Voidrunner"},
-].map((game) => ({
-    ...game,
-    cover: `https://picsum.photos/seed/steam2-lib-${game.id}/300/400`,
-}));
+import { useUser } from "../../hooks";
 
 export const BibliotecaPage = () => {
     const [search, setSearch] = useState("");
+    const { data, isLoading, error } = useUser();
 
-    const filteredGames = LIBRARY_GAMES.filter((game) =>
+    const libraryGames = (data?.data.games ?? []).map((game) => ({
+        id: game.id,
+        title: game.name,
+        cover: game.imageUrl,
+    }));
+
+    const filteredGames = libraryGames.filter((game) =>
         game.title.toLowerCase().includes(search.toLowerCase())
     );
 
     const scrollToTop = () => {
         window.scrollTo({ top: 0, behavior: "smooth" });
     };
+
+    if (isLoading) {
+        return (
+            <div className="bg-gray-900 min-h-screen text-gray-300 flex items-center justify-center">
+                Cargando tu biblioteca...
+            </div>
+        );
+    }
+
+    if (error) {
+        return (
+            <div className="bg-gray-900 min-h-screen text-gray-300 flex items-center justify-center">
+                No se pudo cargar tu biblioteca.
+            </div>
+        );
+    }
 
     return (
         <div className="bg-gray-900 min-h-screen text-gray-300 flex">
